@@ -30,6 +30,12 @@ cloned, regardless of the absolute path.
 @.windsurf/rules/self-improvement-loader.md
 @.windsurf/rules/change-summary-rule.md
 @.windsurf/rules/context7-default.md
+@~/.codeium/windsurf/agent-templates/tasks/lessons-digitrustlab.md
+
+> **Project lessons:** `lessons-digitrustlab.md` is imported here, not in the
+> global `~/.claude/CLAUDE.md` (moved 2026-12-12), so it only costs context in
+> this project. It is outside the repo, so Claude Code asks once to approve
+> external imports for this project.
 
 > **Why imports live here, not in `CLAUDE.md`:** Claude Code's `@import`
 > parser breaks on spaces in absolute paths (e.g. `G:/Zamzam Biznez/...`),
