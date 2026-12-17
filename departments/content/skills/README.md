@@ -13,7 +13,7 @@ checker is not used.
 |---|---|
 | Full write-and-publish workflow | [write-post](../../../.claude/skills/write-post/SKILL.md) |
 | Keyword research and content briefs | [writerzen-keyword-research](../../../.claude/skills/writerzen-keyword-research/SKILL.md) |
-| Editing existing copy | [copy-editing](../../../.windsurf/skills/copy-editing/SKILL.md) |
+| Editing existing copy | [copy-editing](../../../.agents/skills/copy-editing/SKILL.md) |
 | Readability pass | [readability-pass](../../../.claude/skills/readability-pass/SKILL.md) |
 | Malay voice | [malay-voice-guide](../../../.claude/skills/malay-voice-guide/SKILL.md) |
 | Explicit DBP/PRPM term checks or external-document translation | [dbp-terminology-review](../../../.claude/skills/dbp-terminology-review/SKILL.md) |

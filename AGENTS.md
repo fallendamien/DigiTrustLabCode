@@ -63,8 +63,8 @@ missing or stale receipts remain fail-closed.
 
 **Two naming traps — read before any find-and-replace:**
 
-1. **`.windsurf/` is a path, not an editor endorsement.** `.windsurf/rules`,
-   `.windsurf/skills`, and `.windsurf/workflows` are all **symlinks into the
+1. **`.agents/` is a path, not an editor endorsement.** `.agents/rules`,
+   `.agents/skills`, and `.agents/workflows` are all **symlinks into the
    TSOT**, shared by every project on this machine. They stay exactly as they
    are regardless of which editor is in use. Renaming them breaks every project
    and is never the right fix.
@@ -328,7 +328,7 @@ Use these in any Respira-connected environment (Claude Code, Claude Desktop, Cod
 | `design-system-synthesizer` | Extracts your site's design system (colors, typography, components) | One-time setup |
 | `activity-report-composer` | Turns audit log into a polished report | Client or self reporting |
 
-**Shared TSOT Skills (Content & SEO planning)** — live in `.windsurf/skills/`, which is a symlinked path shared by all agents, not a Windsurf-only tree:
+**Shared TSOT Skills (Content & SEO planning)** — live in `.agents/skills/`, which is a symlinked path shared by all agents, not a Windsurf-only tree:
 
 | Skill | What It Does | When to Use |
 |-------|-------------|-------------|
@@ -695,7 +695,7 @@ All core pages are being re-rewritten in natural formal–semi-formal BM (previo
 
 ## 🧠 Skills Auto-Trigger Table (For Claude Desktop)
 
-Claude Desktop cannot read `.windsurf/` rules. When a user request matches a trigger below, read the corresponding `SKILL.md` file before executing. Only skills that require Respira MCP, WriterZen, or DigiTrust Lab-specific context are listed — generic marketing tasks (email sequences, UTM tracking, competitor analysis, content repurposing) can be handled natively without a skill file.
+Claude Desktop cannot read `.agents/` rules. When a user request matches a trigger below, read the corresponding `SKILL.md` file before executing. Only skills that require Respira MCP, WriterZen, or DigiTrust Lab-specific context are listed — generic marketing tasks (email sequences, UTM tracking, competitor analysis, content repurposing) can be handled natively without a skill file.
 
 ### Respira MCP Skills (require WordPress + Respira connection)
 
@@ -844,10 +844,10 @@ EA routing entrypoint below before handling a general inquiry.
 
 | File | What it governs |
 |------|-----------------|
-| `.windsurf/rules/verification-protocol.md` | **The Iron Law** — no completion claims without fresh evidence |
+| `.agents/rules/verification-protocol.md` | **The Iron Law** — no completion claims without fresh evidence |
 | `.claude/rules/bricks-mcp-absolute.md` | Enforcement detail for PRIORITY #1 above |
-| `.windsurf/rules/context7-default.md` | Use Context7 for library/API docs by default |
-| `.windsurf/rules/change-summary-rule.md` | Required output format after multi-file changes |
+| `.agents/rules/context7-default.md` | Use Context7 for library/API docs by default |
+| `.agents/rules/change-summary-rule.md` | Required output format after multi-file changes |
 | `workspaces/executive-assistant/skills/inquiry-router/SKILL.md` | EA entrypoint for classifying general inquiries |
 
 ### Tier 2 — read when the trigger matches
@@ -857,7 +857,7 @@ EA routing entrypoint below before handling a general inquiry.
 | Editing any Bricks element | `.claude/rules/bricks-standard-guide.md` |
 | Content planning, keywords, calendar | `.claude/rules/content-planning.md` |
 | Visual verification of frontend changes | `.claude/rules/browser-preview.md` |
-| Session start, or stuck >10 min on a bug | `.windsurf/rules/self-improvement-loader.md` |
+| Session start, or stuck >10 min on a bug | `.agents/rules/self-improvement-loader.md` |
 
 ### Tier 3 — lessons (66 KB, read on trigger only, never wholesale)
 
@@ -867,10 +867,10 @@ more than 10 minutes, or about to recommend a tool/provider/approach.
 
 | File | Scope |
 |------|-------|
-| `~/.codeium/windsurf/agent-templates/tasks/lessons.md` | Global — 50 lessons across UI, deployment, debugging, git |
-| `~/.codeium/windsurf/agent-templates/tasks/lessons-digitrustlab.md` | This project — WordPress, Bricks, Respira, WriterZen, Malay voice |
+| `~/.agent-templates/tasks/lessons.md` | Global — 50 lessons across UI, deployment, debugging, git |
+| `~/.agent-templates/tasks/lessons-digitrustlab.md` | This project — WordPress, Bricks, Respira, WriterZen, Malay voice |
 
-Both resolve through the `~/.codeium/windsurf/agent-templates` symlink to the
+Both resolve through the `~/.agent-templates` symlink to the
 Google Drive TSOT. **The drive letter varies per device** (`E:` on one laptop,
 `G:` on another) — never hardcode it; always go through the `~/.codeium/...`
 path, which is drive-letter-free.
@@ -883,7 +883,7 @@ mechanism are not excluded** — those commands are plain markdown files. Read a
 follow them directly:
 
 ```
-~/.codeium/windsurf/agent-templates/global-workflows/<name>.md
+~/.agent-templates/global-workflows/<name>.md
 ```
 
 Examples: `commit.md`, `validate-skills.md`, `sync-docs.md`, `status.md`,
@@ -900,6 +900,6 @@ python scripts/verify-imports.py
 Exit 0 = every import target and symlinked tree resolves. Run it at session
 start, and after any symlink or `.gitignore` change.
 
-> **Note on symlinks:** `.windsurf/rules` and `.windsurf/skills` are symlinks
+> **Note on symlinks:** `.agents/rules` and `.agents/skills` are symlinks
 > into the TSOT. On Windows a symlink reports size 0 — judge liveness by
 > resolving the target and testing that path, never by file size.

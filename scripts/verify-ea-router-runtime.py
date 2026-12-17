@@ -1004,7 +1004,7 @@ def resolve_router(project_root: Path | None) -> tuple[Path, Path]:
     behaviour — resolves relative to this script's own location).  When
     supplied, the router is resolved from that project directory first at
     ``workspaces/executive-assistant/skills/inquiry-router/SKILL.md``, then
-    falling back to ``.windsurf/skills/inquiry-router/SKILL.md`` for projects
+    falling back to ``.agents/skills/inquiry-router/SKILL.md`` for projects
     that still expose the skill through the shared symlink tree.
     """
     if project_root is None:

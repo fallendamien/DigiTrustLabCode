@@ -38,7 +38,7 @@ Before making the first edit, scan ALL documentation files that could reference 
 | `AGENTS.md` | Always check | Voice rules, style policies, section summaries |
 | `.claude/skills/*/SKILL.md` | `find_by_name SKILL.md` | Any skill that references the policy domain |
 | `.claude/rules/*.md` | `find_by_name *.md` in `.claude/rules/` | Operational rules that enforce the policy |
-| `.windsurf/rules/*.md` | `find_by_name *.md` in `.windsurf/rules/` | Behavioral rules that reference the policy |
+| `.agents/rules/*.md` | `find_by_name *.md` in `.agents/rules/` | Behavioral rules that reference the policy |
 | `content/content-calendar.md` | Direct read | Writer notes, briefs that reference the policy |
 | `ROADMAP.md`, `NEXT.md`, `STATE.json` | Direct read | Any references to the old standard |
 | WordPress content (via Respira MCP) | Check pages/posts that may contain the old style | Live content that needs updating |

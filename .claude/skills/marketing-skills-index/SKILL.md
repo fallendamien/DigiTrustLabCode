@@ -24,14 +24,14 @@ description: Routing table for marketing skills — email sequences, ICP researc
 | "email sequence", "nurture sequence", "welcome email flow", "email campaign" | Email Sequence Writer | `.claude/skills/email-sequence-writer/SKILL.md` |
 | "programmatic seo", "scale content with templates", "bulk seo pages" | Programmatic SEO Builder | `.claude/skills/programmatic-seo-builder/SKILL.md` |
 
-### TSOT-only (shared via `.windsurf/skills/` symlink)
+### TSOT-only (shared via `.agents/skills/` symlink)
 
 | Trigger Phrases | Skill | Path |
 |----------------|-------|------|
-| "repurpose blog post", "atomize content", "content derivatives" | Content Repurposer | `.windsurf/skills/content-repurposer/SKILL.md` |
-| "research ideal customer", "buyer persona", "icp research" | ICP Research Assistant | `.windsurf/skills/icp-research-assistant/SKILL.md` |
-| "generate utm links", "utm builder", "conversion tracking" | UTM Tracking Generator | `.windsurf/skills/utm-tracking-generator/SKILL.md` |
-| "analyze competitor", "competitor teardown", "positioning analysis" | Competitor Teardown | `.windsurf/skills/competitor-teardown/SKILL.md` |
+| "repurpose blog post", "atomize content", "content derivatives" | Content Repurposer | `.agents/skills/content-repurposer/SKILL.md` |
+| "research ideal customer", "buyer persona", "icp research" | ICP Research Assistant | `.agents/skills/icp-research-assistant/SKILL.md` |
+| "generate utm links", "utm builder", "conversion tracking" | UTM Tracking Generator | `.agents/skills/utm-tracking-generator/SKILL.md` |
+| "analyze competitor", "competitor teardown", "positioning analysis" | Competitor Teardown | `.agents/skills/competitor-teardown/SKILL.md` |
 
 ## How These Complement Respira Skills
 

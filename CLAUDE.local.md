@@ -26,11 +26,11 @@ cloned, regardless of the absolute path.
 @.claude/rules/browser-preview.md
 @.claude/rules/malay-skill-sync.md
 @workspaces/executive-assistant/skills/inquiry-router/SKILL.md
-@.windsurf/rules/verification-protocol.md
-@.windsurf/rules/self-improvement-loader.md
-@.windsurf/rules/change-summary-rule.md
-@.windsurf/rules/context7-default.md
-@~/.codeium/windsurf/agent-templates/tasks/lessons-digitrustlab.md
+@.agents/rules/verification-protocol.md
+@.agents/rules/self-improvement-loader.md
+@.agents/rules/change-summary-rule.md
+@.agents/rules/context7-default.md
+@~/.agent-templates/tasks/lessons-digitrustlab.md
 
 > **Project lessons:** `lessons-digitrustlab.md` is imported here, not in the
 > global `~/.claude/CLAUDE.md` (moved 2026-12-12), so it only costs context in
@@ -483,7 +483,7 @@ and there should not be — the Connectors UI owns it.
 |------|----------------------|
 | Home | `C:\Users\zamrirosli.HEITECH` |
 | Repo | `C:\my_Projektz\DigiTrustLabCode` |
-| TSOT (use this — drive-letter-free) | `~\.codeium\windsurf\agent-templates` |
+| TSOT (use this — drive-letter-free) | `~\.agent-templates` |
 | TSOT resolves to | `C:\my_Projektz\agent-templates` (**git clone**, not Drive) |
 | Google Drive mount | `G:\` — retained for `memories\` only |
 
@@ -520,7 +520,7 @@ Two symlinks to recreate — the global memory and the project memory:
 
 ```powershell
 $repo = (Get-Location).Path
-$tsot = (Resolve-Path "$env:USERPROFILE\.codeium\windsurf\agent-templates").Path
+$tsot = (Resolve-Path "$env:USERPROFILE\.agent-templates").Path
 
 # Global memory: ~/.claude/CLAUDE.md -> TSOT
 cmd /c mklink "$env:USERPROFILE\.claude\CLAUDE.md" (Join-Path $tsot "global-memories\Claude-CLAUDE.md")
@@ -537,7 +537,7 @@ cmd /c mklink (Join-Path $repo "CLAUDE.md") (Join-Path $tsot "project-memories\D
 If `~/.claude/commands/` is empty or pointing at the stale antigravity tree:
 ```powershell
 $cmds = "$env:USERPROFILE\.claude\commands"
-$tsot = Join-Path (Resolve-Path "$env:USERPROFILE\.codeium\windsurf\agent-templates") "global-workflows"
+$tsot = Join-Path (Resolve-Path "$env:USERPROFILE\.agent-templates") "global-workflows"
 Get-ChildItem $cmds -Filter "*.md" | Remove-Item -Force
 Get-ChildItem $tsot -Filter "*.md" | ForEach-Object { cmd /c mklink (Join-Path $cmds $_.Name) $_.FullName }
 ```

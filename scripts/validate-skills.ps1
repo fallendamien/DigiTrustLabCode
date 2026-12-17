@@ -24,7 +24,7 @@
   This is the GLOBAL copy (agent-templates/scripts/validate-skills.ps1), callable
   from any project or from the template root itself. If -SkillRoots is not given,
   it auto-detects:
-    - If run from inside a project (cwd has .devin/skills and/or .windsurf/skills),
+    - If run from inside a project (cwd has .devin/skills and/or .agents/skills),
       those are scanned.
     - Otherwise, falls back to the global skills library at
       agent-templates/workspace/skills (this script's own directory tree).
@@ -37,7 +37,7 @@
 
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/validate-skills.ps1
-  # Run from a project root: scans .devin/skills + .windsurf/skills
+  # Run from a project root: scans .devin/skills + .agents/skills
 
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File "$env:APPDATA\devin\agent-templates\scripts\validate-skills.ps1"
@@ -55,7 +55,7 @@ Set-StrictMode -Version Latest
 
 if (-not $SkillRoots) {
     $cwd = (Get-Location).Path
-    $projectRoots = @(@('.devin/skills', '.windsurf/skills') | Where-Object {
+    $projectRoots = @(@('.devin/skills', '.agents/skills') | Where-Object {
         Test-Path -LiteralPath (Join-Path $cwd $_) -PathType Container
     })
     if ($projectRoots.Count -gt 0) {

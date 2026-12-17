@@ -2,11 +2,10 @@
 
 See @AGENTS.md for the main project rules, standards, and operating procedures.
 
-> ⚠️ **Windsurf is no longer the primary editor (2026-08-05).** Zed is. This file
-> is retained because Devin still runs inside Windsurf — see `AGENTS.md` §
-> "Editors — Zed is primary" for the current picture. Do not delete it, and do
-> not rename the `.windsurf/` symlink tree; those paths are shared TSOT links
-> used by every agent regardless of editor.
+> ⚠️ **Windsurf and Devin are retired (2026-12-17).** This file is kept for
+> history only. The shared TSOT links that used to live in `.windsurf/` now live
+> in `.agents/` (rules, skills, workflows), migrated with the TSOT script
+> `scripts/migrate-windsurf-folder.ps1`.
 
 ## Windsurf Adapter Notes
 

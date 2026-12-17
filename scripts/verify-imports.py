@@ -4,7 +4,7 @@ verify-imports.py — assert the project's doctrine actually loads.
 
 Checks that every file an AI agent is supposed to read at session start exists
 and resolves. Run it before starting work, and after ANY change to symlinks,
-`.gitignore`, or the `.devin/` / `.windsurf/` trees.
+`.gitignore`, or the `.devin/` / `.agents/` trees.
 
 WHY THIS EXISTS
     On 2026-07-30 a symlink migration replaced `.devin/rules` with a link to the
@@ -48,9 +48,9 @@ REQUIRED_IMPORTS = {
 # Directories that are symlinks by design. A symlink that resolves to nothing,
 # or to a tree missing its expected file, is the 2026-07-30 failure exactly.
 SYMLINK_EXPECTATIONS = {
-    ".windsurf/workflows": "commit.md",
-    ".windsurf/skills":  None,
-    ".windsurf/rules":   "verification-protocol.md",
+    ".agents/workflows": "commit.md",
+    ".agents/skills":  None,
+    ".agents/rules":   "verification-protocol.md",
 }
 
 # Project-local dirs (real, git-tracked) that must contain key files.
@@ -62,7 +62,7 @@ LOCAL_DIR_EXPECTATIONS = {
 # Project rules whose GLOBAL copy, if one exists, must not drift.
 #
 # WHY: `.devin/rules/` is a real git-tracked directory (authoritative).
-# `.windsurf/rules/` is a symlink into the shared Google Drive TSOT.
+# `.agents/rules/` is a symlink into the shared Google Drive TSOT.
 #
 # These two rules used to be duplicated across both trees and had silently
 # DRIFTED by 2026-07-30: the global bricks copy still described the Bricks MCP
@@ -84,7 +84,7 @@ DUPLICATED_RULES = [
     "bricks-mcp-absolute.md",
     "malay-skill-sync.md",
 ]
-GLOBAL_RULES_DIR = ".windsurf/rules"   # symlink -> shared TSOT
+GLOBAL_RULES_DIR = ".agents/rules"   # symlink -> shared TSOT
 LOCAL_RULES_DIR = ".claude/rules"      # real dir, git-tracked, authoritative
 
 # Load-bearing files referenced by AGENTS.md / the pipeline. Cheap to assert.
@@ -184,7 +184,8 @@ def main():
     if not imports and not missing_sources:
         notes.append("no @import lines found — is the import block still present?")
     for src, target in imports:
-        path = os.path.join(REPO, target)
+        # `@~/...` imports are home-relative; os.path.join keeps an absolute path as-is.
+        path = os.path.join(REPO, os.path.expanduser(target))
         if os.path.exists(path):
             say(f"  ok       {target}")
         else:

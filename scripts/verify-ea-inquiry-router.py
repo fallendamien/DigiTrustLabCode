@@ -117,7 +117,7 @@ def verify_skill_discovery(failures: list[str]) -> None:
                 failures.append(f"Claude EA bridge duplicates a route/procedure section: {claude_skill}")
 
         if windsurf_path.exists() or windsurf_path.is_symlink():
-            failures.append(f"EA skill must not be present in shared .windsurf/skills: {windsurf_path}")
+            failures.append(f"EA skill must not be present in shared .agents/skills: {windsurf_path}")
 
 
 def main() -> int:

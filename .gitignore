@@ -58,7 +58,7 @@ nimbalyst-local/
 
 # Agentic AI folders (machine-specific symlinks, not portable across machines)
 # Keep: AGENTS.md, WINDSURF.md, CLAUDE.md, .codex/instructions.md (portable text files)
-.windsurf/
+.agents/
 
 # Claude Code config (agents, settings) — NOT rules/skills
 .claude/agents/

@@ -13,7 +13,7 @@ plagiarism checker was not run, required, or charged.
 | Use for | Canonical skill |
 |---|---|
 | Propagating changes safely | [change-propagation](../../../.claude/skills/change-propagation/SKILL.md) |
-| Deployment runbooks | [deployment-procedures](../../../.windsurf/skills/deployment-procedures/SKILL.md) |
+| Deployment runbooks | [deployment-procedures](../../../.agents/skills/deployment-procedures/SKILL.md) |
 | Technical debt review | [technical-debt-audit](../../../.claude/skills/technical-debt-audit/SKILL.md) |
 | Activity reporting | [activity-report-composer](../../../.claude/skills/activity-report-composer/SKILL.md) |
 | Session/site priming | [prime-the-agent](../../../.claude/skills/prime-the-agent/SKILL.md) |

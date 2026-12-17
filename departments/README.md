@@ -2,7 +2,7 @@
 
 This directory is the repo-local specialist-playbook layer. It organizes
 existing skills; it does not replace or duplicate the canonical skills in
-`.claude/skills/` or the shared TSOT exposed through `.windsurf/skills/`.
+`.claude/skills/` or the shared TSOT exposed through `.agents/skills/`.
 
 Departments may be loaded directly for fast-lane work. Guarded work follows the
 [orchestration policy](../docs/ai/orchestration-policy.md), including its route
